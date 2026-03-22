@@ -1,0 +1,8 @@
+query DelegatorsStalk($ids: [Bytes!]) {
+  farmers(where: { id_in: $ids }) {
+    id
+    silo {
+      stalk
+    }
+  }
+}

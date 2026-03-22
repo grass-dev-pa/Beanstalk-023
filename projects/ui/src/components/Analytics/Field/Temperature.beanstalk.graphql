@@ -1,0 +1,16 @@
+query SeasonalTemperature($season_lte: Int, $first: Int, $field: String) {
+  seasons: fieldHourlySnapshots(
+    where: {
+      season_lte: $season_lte,
+      field: $field,
+    }
+    first: $first
+    orderBy: season
+    orderDirection: desc
+  ) {
+    id
+    season
+    createdAt
+    temperature
+  }
+}

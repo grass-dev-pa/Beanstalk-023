@@ -1,0 +1,11 @@
+query FarmerLegacyWithdrawals(
+  $account: Bytes!,
+  $token: Bytes!
+) {
+  siloWithdraws(where: { farmer_: { id: $account }, claimed: false, token: $token }) {
+    id
+    season: withdrawSeason
+    amount
+    claimed
+  }
+}

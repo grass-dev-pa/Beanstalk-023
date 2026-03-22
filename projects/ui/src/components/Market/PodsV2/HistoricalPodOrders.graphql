@@ -1,0 +1,27 @@
+query HistoricalPodOrders(
+  $historyIDs: [String!]!
+) {
+  podOrders(where: {
+    historyID_in: $historyIDs
+  }, orderBy: updatedAt, orderDirection: desc, first: 1000) {
+    #// Identifiers
+    id
+    historyID
+
+    #// Pricing
+    pricePerPod
+
+    #// Constraints
+    maxPlaceInLine
+
+    #// Amounts
+    #podAmount # sk/fix/pod-market removed podAmount and added beanAmount
+    beanAmount
+    beanAmountFilled
+    podAmountFilled
+    
+    #// Metadata
+    status
+    updatedAt
+  }
+}
